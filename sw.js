@@ -1,4 +1,4 @@
-const CACHE = 'razbitaya-dusha-memory-v3';
+const CACHE = 'razbitaya-dusha-memory-v4';
 const ASSETS = [
   './',
   './index.html',
@@ -10,12 +10,15 @@ const ASSETS = [
   './content/overview.html',
   './content/canon.html',
   './content/characters.html',
+  './content/relationships.html',
   './content/scenes.html',
+  './content/timeline.html',
   './content/duels-overview.html',
   './content/duels-full.html',
   './content/audit-full.html',
   './content/questions.html',
   './content/narveyr-full.html',
+  './content/changelog.html',
   './content/archive.html',
   './content/legacy-map-full.html'
 ];

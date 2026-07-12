@@ -1,8 +1,8 @@
 {
   "name": "razbitaya-dusha-project-memory",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "private": true,
-  "description": "Статическая память проекта романа «Разбитая душа»",
+  "description": "Интерактивная память проекта романа «Разбитая душа»",
   "scripts": {
     "start": "python3 -m http.server 4173",
     "test": "node --check app.js && python3 -m json.tool manifest.webmanifest >/dev/null"

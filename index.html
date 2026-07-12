@@ -26,12 +26,15 @@
       <a href="#overview" data-page="overview"><span>01</span>Сводка</a>
       <a href="#canon" data-page="canon"><span>02</span>Канон мира</a>
       <a href="#characters" data-page="characters"><span>03</span>Персонажи</a>
-      <a href="#scenes" data-page="scenes"><span>04</span>Карта сцен</a>
-      <a href="#duels" data-page="duels"><span>05</span>Словесные дуэли</a>
-      <a href="#audit" data-page="audit"><span>06</span>Несостыковки</a>
-      <a href="#questions" data-page="questions"><span>07</span>Открытые решения</a>
-      <a href="#narveyr" data-page="narveyr"><span>08</span>Нарвейр</a>
-      <a href="#archive" data-page="archive"><span>09</span>Старые слои</a>
+      <a href="#relationships" data-page="relationships"><span>04</span>Связи</a>
+      <a href="#scenes" data-page="scenes"><span>05</span>Карта сцен</a>
+      <a href="#timeline" data-page="timeline"><span>06</span>Хронология</a>
+      <a href="#duels" data-page="duels"><span>07</span>Словесные дуэли</a>
+      <a href="#audit" data-page="audit"><span>08</span>Несостыковки</a>
+      <a href="#questions" data-page="questions"><span>09</span>Открытые решения</a>
+      <a href="#narveyr" data-page="narveyr"><span>10</span>Нарвейр</a>
+      <a href="#changelog" data-page="changelog"><span>11</span>Журнал решений</a>
+      <a href="#archive" data-page="archive"><span>12</span>Старые слои</a>
     </nav>
 
     <div class="sidebar-footer">
@@ -50,11 +53,19 @@
         <strong id="sectionTitle">Сводка</strong>
       </div>
       <div class="topbar-actions">
-        <label class="search-box" for="siteSearch">
-          <span aria-hidden="true">⌕</span>
-          <input id="siteSearch" type="search" placeholder="Поиск в разделе" autocomplete="off">
-        </label>
+        <div class="search-shell" id="searchShell">
+          <label class="search-box" for="siteSearch">
+            <span aria-hidden="true">⌕</span>
+            <input id="siteSearch" type="search" placeholder="Поиск по всей памяти" autocomplete="off" aria-expanded="false" aria-controls="globalSearchPanel">
+            <kbd>Ctrl K</kbd>
+          </label>
+          <section class="global-search-panel" id="globalSearchPanel" aria-label="Результаты поиска" hidden>
+            <div class="search-panel-head"><strong>Поиск по проекту</strong><span id="searchCount">Введите запрос</span></div>
+            <div id="globalSearchResults" class="global-search-results"></div>
+          </section>
+        </div>
         <button class="icon-button" id="copyLinkButton" aria-label="Скопировать ссылку на раздел" title="Скопировать ссылку">↗</button>
+        <button class="icon-button reading-button" id="readingButton" aria-label="Настройки чтения" title="Настройки чтения">Aa</button>
         <button class="icon-button" id="themeButton" aria-label="Сменить тему" title="Сменить тему">◐</button>
       </div>
     </header>
@@ -70,6 +81,36 @@
 
   <button class="to-top" id="toTop" aria-label="Наверх" title="Наверх">↑</button>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <aside class="reading-panel" id="readingPanel" hidden aria-label="Настройки чтения">
+    <div class="reading-panel-head"><strong>Настройки чтения</strong><button class="panel-close" id="readingClose" aria-label="Закрыть">×</button></div>
+    <fieldset>
+      <legend>Размер текста</legend>
+      <div class="option-row" data-setting="font">
+        <button data-value="small">Меньше</button><button data-value="normal">Обычно</button><button data-value="large">Больше</button>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Ширина строки</legend>
+      <div class="option-row" data-setting="width">
+        <button data-value="narrow">Узко</button><button data-value="normal">Обычно</button><button data-value="wide">Широко</button>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Межстрочный интервал</legend>
+      <div class="option-row" data-setting="spacing">
+        <button data-value="compact">Плотно</button><button data-value="normal">Обычно</button><button data-value="relaxed">Свободно</button>
+      </div>
+    </fieldset>
+    <button class="reset-settings" id="readingReset">Сбросить настройки</button>
+  </aside>
+
+  <nav class="mobile-dock" aria-label="Быстрая навигация">
+    <a href="#overview?target=current-workbench"><span>✦</span>Сейчас</a>
+    <a href="#scenes"><span>№</span>Сцены</a>
+    <button id="mobileSearchButton"><span>⌕</span>Поиск</button>
+    <a href="#questions"><span>?</span>Решения</a>
+  </nav>
 
   <script src="app.js" defer></script>
 </body>

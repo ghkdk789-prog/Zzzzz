@@ -1,0 +1,44 @@
+<p class="eyebrow">Люди между строк</p>
+<h1>Связи персонажей</h1>
+<p>Интерактивная схема показывает не только знакомство, но и направление движения отношений. Сплошная линия — закреплённая связь, пунктир — рабочая или ещё не завершённая арка.</p>
+
+<div class="relation-toolbar" id="relationToolbar">
+  <button class="filter-button active" data-relation-filter="all">Все</button>
+  <button class="filter-button" data-relation-filter="friendship">Дружба</button>
+  <button class="filter-button" data-relation-filter="family">Семья</button>
+  <button class="filter-button" data-relation-filter="love">Чувства</button>
+  <button class="filter-button" data-relation-filter="conflict">Конфликт</button>
+  <button class="filter-button" data-relation-filter="mentorship">Наставничество</button>
+</div>
+
+<div class="relation-graph-shell">
+  <div id="relationGraph" class="relation-graph" role="img" aria-label="Схема связей персонажей"></div>
+  <p class="relation-hint">Нажми на имя, чтобы открыть карточку персонажа. На телефоне схему можно прокручивать в стороны.</p>
+</div>
+
+<div class="relation-legend">
+  <span data-relation-kind="friendship">дружба и доверие</span>
+  <span data-relation-kind="family">семья</span>
+  <span data-relation-kind="love">чувства и зависимость</span>
+  <span data-relation-kind="conflict">соперничество и конфликт</span>
+  <span data-relation-kind="mentorship">обучение</span>
+</div>
+
+<h2>Связи, которые двигают первую книгу</h2>
+
+<div class="relation-list" id="relationList">
+  <article data-relation-card="friendship"><span class="tag canon">дружба</span><h3>Эрес ↔ Каэль</h3><p>Защита действием. Каэль не должен становиться только спутником или источником шуток.</p></article>
+  <article data-relation-card="love"><span class="tag working">медленная арка</span><h3>Эрес → Аурэлия</h3><p>Красота → интерес → ощущение нужности → любовь → нарушение. Мгновенная любовь ослабит падение.</p></article>
+  <article data-relation-card="conflict"><span class="tag canon">соперничество</span><h3>Аурэлия ↔ Дамиан</h3><p>Борьба за публичное место, страх метода Дамиана и разные представления о силе слова.</p></article>
+  <article data-relation-card="love"><span class="tag canon">чувства</span><h3>Зарина → Дамиан</h3><p>Искренняя любовь постепенно сталкивается с очевидной жестокостью человека, которого она защищала.</p></article>
+  <article data-relation-card="conflict"><span class="tag working">будущая дуэль</span><h3>Каэль ↔ Сайрен</h3><p>Гордость, боевой интерес и несправедливая система. Их бой должен стать столкновением философий.</p></article>
+  <article data-relation-card="mentorship"><span class="tag canon">наставничество</span><h3>Фэра ↔ Рейган</h3><p>Страх Фэры встречается с требованием точности. Скрытая человечность Рейгана раскрывается поступками.</p></article>
+  <article data-relation-card="friendship"><span class="tag canon">старые друзья</span><h3>Торен ↔ командующий</h3><p>Ученики одного мастера: сила против скорости, разные взгляды без превращения в личную вражду.</p></article>
+  <article data-relation-card="family"><span class="tag canon">семья</span><h3>Эрес ↔ Северин</h3><p>Любовь отца выражена через порядок и репутацию рода. Эта защита постепенно становится отвержением.</p></article>
+</div>
+
+<h2>Как читать схему</h2>
+
+<div class="callout">
+  <p>Схема хранит только связи, уже закреплённые сценами или прямым авторским решением. Скрытые родства, будущие предательства и догадки сюда не добавляются, пока они не утверждены.</p>
+</div>
