@@ -1,8 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Neon Raid FPS icon">
-  <rect width="512" height="512" rx="112" fill="#070b13"/>
-  <circle cx="256" cy="256" r="214" fill="#101827" stroke="#31e8ff" stroke-width="18"/>
-  <path d="M78 356 256 54l178 302-178 82z" fill="#16274a" stroke="#31e8ff" stroke-width="18"/>
-  <path d="M145 300h222l-54 104H199z" fill="#ff3df2" opacity=".92"/>
-  <path d="M256 142v228M142 256h228" stroke="#eef7ff" stroke-width="28" stroke-linecap="round"/>
-  <circle cx="256" cy="256" r="48" fill="#ffd166"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Разбитая душа">
+  <defs>
+    <radialGradient id="bg" cx="35%" cy="28%" r="85%">
+      <stop offset="0" stop-color="#a43d34"/>
+      <stop offset=".55" stop-color="#421918"/>
+      <stop offset="1" stop-color="#0b0908"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="178" fill="none" stroke="#d7ad69" stroke-width="14" opacity=".88"/>
+  <circle cx="256" cy="256" r="146" fill="none" stroke="#d7ad69" stroke-width="3" opacity=".35"/>
+  <path d="M255 78 221 185l46 36-60 61 46 152M267 221l66-69M207 282l-63 75" fill="none" stroke="#f0dfc4" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="256" y="320" fill="#fff5e7" font-family="Georgia,serif" font-size="116" font-weight="700" text-anchor="middle">РД</text>
 </svg>

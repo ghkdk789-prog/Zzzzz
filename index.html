@@ -2,48 +2,75 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-  <meta name="theme-color" content="#101827">
-  <meta name="description" content="Браузерный FPS-шутер Neon Raid: играйте по ссылке и устанавливайте как PWA на Android.">
-  <title>Neon Raid FPS</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#21120f">
+  <meta name="description" content="Живая память проекта «Разбитая душа»: канон, персонажи, сцены, правила и редакторский аудит.">
+  <title>Разбитая душа — память проекта</title>
   <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main id="gameShell" class="game-shell">
-    <canvas id="game" width="960" height="540" aria-label="Игровое поле Neon Raid FPS"></canvas>
+  <div class="reading-progress" aria-hidden="true"><span id="readingProgress"></span></div>
 
-    <section id="startScreen" class="overlay start-screen">
-      <p class="eyebrow">PWA • Android • Browser FPS</p>
-      <h1>Neon Raid</h1>
-      <p class="subtitle">Шутер от первого лица прямо в браузере: зачисти арену, переживи волны дронов и установи игру на телефон.</p>
-      <div class="actions">
-        <button id="playButton" class="primary">Играть</button>
-        <button id="installButton" hidden>Скачать на Android</button>
+  <aside class="sidebar" id="sidebar" aria-label="Разделы памяти проекта">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">РД</span>
+      <div>
+        <strong>Разбитая душа</strong>
+        <small>память проекта</small>
       </div>
-      <div class="help-grid">
-        <article><b>Компьютер</b><span>WASD — движение, мышь — обзор, ЛКМ/пробел — выстрел.</span></article>
-        <article><b>Телефон</b><span>Левый стик — движение, правый сектор — обзор, кнопка FIRE — выстрел.</span></article>
-        <article><b>Установка</b><span>Откройте ссылку в Chrome на Android и нажмите «Скачать на Android» или «Добавить на главный экран».</span></article>
-      </div>
-    </section>
-
-    <section id="hud" class="hud" aria-live="polite">
-      <div><span>HP</span><b id="health">100</b></div>
-      <div><span>Очки</span><b id="score">0</b></div>
-      <div><span>Волна</span><b id="wave">1</b></div>
-      <div><span>Враги</span><b id="enemies">0</b></div>
-    </section>
-
-    <div class="crosshair" aria-hidden="true"></div>
-    <div id="message" class="message"></div>
-
-    <div class="touch-controls" aria-hidden="true">
-      <div id="moveStick" class="stick"><span></span></div>
-      <div id="lookPad" class="look-pad"></div>
-      <button id="fireButton" class="fire">FIRE</button>
     </div>
+
+    <nav class="navigation" id="navigation">
+      <a href="#overview" data-page="overview"><span>01</span>Сводка</a>
+      <a href="#canon" data-page="canon"><span>02</span>Канон мира</a>
+      <a href="#characters" data-page="characters"><span>03</span>Персонажи</a>
+      <a href="#scenes" data-page="scenes"><span>04</span>Карта сцен</a>
+      <a href="#duels" data-page="duels"><span>05</span>Словесные дуэли</a>
+      <a href="#audit" data-page="audit"><span>06</span>Несостыковки</a>
+      <a href="#questions" data-page="questions"><span>07</span>Открытые решения</a>
+      <a href="#narveyr" data-page="narveyr"><span>08</span>Нарвейр</a>
+      <a href="#archive" data-page="archive"><span>09</span>Старые слои</a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <p><span class="status-dot"></span> Рабочий канон</p>
+      <small>Обновлено 12 июля 2026</small>
+    </div>
+  </aside>
+
+  <div class="scrim" id="scrim" hidden></div>
+
+  <main class="shell">
+    <header class="topbar">
+      <button class="icon-button menu-button" id="menuButton" aria-label="Открыть меню" aria-expanded="false">☰</button>
+      <div class="topbar-title">
+        <span id="sectionKicker">Память проекта</span>
+        <strong id="sectionTitle">Сводка</strong>
+      </div>
+      <div class="topbar-actions">
+        <label class="search-box" for="siteSearch">
+          <span aria-hidden="true">⌕</span>
+          <input id="siteSearch" type="search" placeholder="Поиск в разделе" autocomplete="off">
+        </label>
+        <button class="icon-button" id="copyLinkButton" aria-label="Скопировать ссылку на раздел" title="Скопировать ссылку">↗</button>
+        <button class="icon-button" id="themeButton" aria-label="Сменить тему" title="Сменить тему">◐</button>
+      </div>
+    </header>
+
+    <section class="page-frame">
+      <div id="pageNotice" class="page-notice" hidden></div>
+      <article id="pageContent" class="document" aria-live="polite">
+        <div class="loading"><span></span><p>Открываю память проекта…</p></div>
+      </article>
+      <p class="search-empty" id="searchEmpty" hidden>В этом разделе ничего не найдено.</p>
+    </section>
   </main>
+
+  <button class="to-top" id="toTop" aria-label="Наверх" title="Наверх">↑</button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
   <script src="app.js" defer></script>
 </body>
 </html>
