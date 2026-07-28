@@ -8,12 +8,12 @@ const pages = {
   relationships: { title: 'Связи', kicker: 'Отношения и арки', file: 'content/relationships.html' },
   scenes: {
     title: 'Карта сцен', kicker: 'Первая книга', file: 'content/scenes.html',
-    notice: 'Текущая нумерация учитывает отдельную ночную сцену Сайрена: Камень Имён теперь №31, «Утро после сигнала» — №32, прибытие дивизии — №33.'
+    notice: 'Актуальная точка на 28 июля 2026 года: сцены 1–38 завершены, сцена 39 пишется. Старый план 33–40 больше не является действующей нумерацией.'
   },
   timeline: { title: 'Хронология', kicker: 'Внутреннее время', file: 'content/timeline.html' },
   duels: {
-    title: 'Словесные дуэли', kicker: 'Правила и сцена 25', files: ['content/duels-overview.html', 'content/duels-full.html'],
-    notice: 'Ниже — согласованная редакция «Разбитой души» от 10 июля 2026 года. Тайные ключи отменены; публичные опоры — действующая версия.'
+    title: 'Словесные дуэли', kicker: 'Канон «Открытой души»', file: 'content/duels-overview.html',
+    notice: 'Действующая форма — «Открытая душа»: личное определение выбранного греха и ясная грань фиксируются до начала дуэли. Старый регламент «Разбитой души» с тремя ключами перенесён в архивный слой.'
   },
   audit: {
     title: 'Несостыковки', kicker: 'Полный аудит 1–31', file: 'content/audit-full.html',
@@ -31,17 +31,22 @@ const pages = {
   },
   legacyMap: {
     title: 'Карта 1–73 от 11 июля', kicker: 'Архивная рабочая карта', file: 'content/legacy-map-full.html',
-    notice: 'Архивная карта создана до отдельной сцены Сайрена и до нового плана 33–40. Использовать её после сцены 32 можно только как склад будущих сюжетных узлов.'
+    notice: 'Архивная карта создана до отдельной сцены Сайрена и до фактического блока 33–39. Использовать её после сцены 32 можно только как склад будущих сюжетных узлов.'
   }
 };
 
 const characterPortraits = Object.freeze({
-  // Портреты подключаются одной строкой:
-  // 'эрес-арден': 'assets/characters/eres-arden.webp'
+  // Рабочая общая визуализация: слева направо Фэра, Эрес, Аурэлия, Каэль.
+  // Это не окончательный портретный канон; кадрирование выполняется в карточке.
+  'фэра-норен': { src: 'assets/characters/main-four-working.webp', position: '0% 24%' },
+  'эрес-арден': { src: 'assets/characters/main-four-working.webp', position: '33% 24%' },
+  'аурэлия-эстервейн': { src: 'assets/characters/main-four-working.webp', position: '67% 24%' },
+  'каэль-рейнгард': { src: 'assets/characters/main-four-working.webp', position: '100% 24%' }
 });
 
 const characterTargets = {
   'Эрес': 'char-эрес-арден',
+  'Эйра': 'char-эйра',
   'Каэль': 'char-каэль-рейнгард',
   'Фэра': 'char-фэра-норен',
   'Аурэлия': 'char-аурэлия-эстервейн',
@@ -54,6 +59,7 @@ const characterTargets = {
   'Нерис': 'char-нерис-сорн',
   'Рейнар': 'char-рейнар-лассен',
   'Торен': 'char-торен-грав',
+  'Марцелл': 'char-марцелл-аверн',
   'Рейган': 'char-рейган',
   'Северин': 'char-северин-арден',
   'Мирена': 'char-мирена-арден',
@@ -62,7 +68,7 @@ const characterTargets = {
 
 const entityLinks = [
   ...Object.entries(characterTargets).map(([label, target]) => ({ variants: [label], href: `#characters?target=${encodeURIComponent(target)}` })),
-  { variants: ['Командующий Пятнадцатой', 'командующий Пятнадцатой'], href: '#characters?target=char-командующий-пятнадцатой' },
+  { variants: ['Марцелл Аверн', 'Командующий Пятнадцатой', 'командующий Пятнадцатой'], href: '#characters?target=char-марцелл-аверн' },
   { variants: ['загадочная ученица', 'Загадочная ученица'], href: '#characters?target=char-загадочная-ученица' },
   { variants: ['Нингард'], href: '#canon?target=ningard' },
   { variants: ['Дом Поколений', 'Нингардский Дом Поколений'], href: '#canon?target=house' },
@@ -86,18 +92,19 @@ const relationNodes = [
   { id: 'fera', label: 'Фэра', target: 'char-фэра-норен', x: 160, y: 535 },
   { id: 'reigan', label: 'Рейган', target: 'char-рейган', x: 90, y: 685 },
   { id: 'toren', label: 'Торен', target: 'char-торен-грав', x: 625, y: 555 },
-  { id: 'commander', label: 'Командующий', target: 'char-командующий-пятнадцатой', x: 830, y: 655 }
+  { id: 'commander', label: 'Марцелл', target: 'char-марцелл-аверн', x: 830, y: 655 }
 ];
 
 const relations = [
   { from: 'severin', to: 'eres', type: 'family', label: 'отец и сын', working: true },
   { from: 'eres', to: 'kael', type: 'friendship', label: 'дружба' },
   { from: 'eres', to: 'aurelia', type: 'love', label: 'медленное чувство', working: true },
+  { from: 'eres', to: 'fera', type: 'love', label: 'будущая любовь', working: true },
   { from: 'aurelia', to: 'damian', type: 'conflict', label: 'соперничество' },
   { from: 'zarina', to: 'damian', type: 'love', label: 'любовь' },
   { from: 'kael', to: 'sairen', type: 'conflict', label: 'гордость и дуэль', working: true },
   { from: 'fera', to: 'reigan', type: 'mentorship', label: 'наставничество' },
-  { from: 'toren', to: 'commander', type: 'friendship', label: 'друзья одного мастера' }
+  { from: 'toren', to: 'commander', type: 'friendship', label: 'один мастер' }
 ];
 
 const content = document.querySelector('#pageContent');
@@ -122,6 +129,11 @@ const mobileSearchButton = document.querySelector('#mobileSearchButton');
 const toTop = document.querySelector('#toTop');
 const progress = document.querySelector('#readingProgress');
 const toast = document.querySelector('#toast');
+const accessGate = document.querySelector('#accessGate');
+const accessForm = document.querySelector('#accessForm');
+const accessName = document.querySelector('#accessName');
+const accessPassword = document.querySelector('#accessPassword');
+const accessError = document.querySelector('#accessError');
 const cache = new Map();
 const searchIndex = [];
 
@@ -150,6 +162,7 @@ async function getFragment(file) {
 }
 
 async function loadPage(name = parseRoute().name) {
+  if (document.body.classList.contains('site-locked')) return;
   const route = parseRoute();
   const pageName = pages[name] ? name : route.name;
   const page = pages[pageName] || pages.overview;
@@ -246,9 +259,14 @@ function prepareCharacterCards() {
 
     const figure = document.createElement('figure');
     figure.className = 'portrait-frame';
-    const source = characterPortraits[card.dataset.portraitSlug];
-    if (source) {
-      figure.innerHTML = `<img src="${escapeHtml(source)}" alt="Портрет: ${escapeHtml(name)}" loading="lazy">`;
+    const portrait = characterPortraits[card.dataset.portraitSlug];
+    if (portrait) {
+      const source = typeof portrait === 'string' ? portrait : portrait.src;
+      const position = typeof portrait === 'string' ? 'center top' : portrait.position;
+      figure.classList.add('portrait-crop');
+      figure.style.setProperty('--portrait-image', `url("${source}")`);
+      figure.style.setProperty('--portrait-position', position || 'center top');
+      figure.innerHTML = `<span class="sr-only">Рабочий портрет: ${escapeHtml(name)}</span>`;
     } else {
       figure.innerHTML = `<div class="portrait-placeholder" aria-label="Портрет пока не закреплён"><span>${escapeHtml(initials)}</span><small>портрет не закреплён</small></div>`;
     }
@@ -287,8 +305,8 @@ function applySceneFilters() {
 function prepareWorkbench() {
   const root = content.querySelector('[data-workbench]');
   if (!root) return;
-  const key = 'rd-workbench-scene-33';
-  const saved = readJson(key, { stage: 'not-started', checks: {}, notes: '' });
+  const key = `rd-workbench-${root.dataset.workbench || 'current'}`;
+  const saved = readJson(key, { stage: 'draft', checks: {}, notes: '' });
   const stage = root.querySelector('[data-workbench-stage]');
   const notes = root.querySelector('[data-workbench-notes]');
   if (stage) stage.value = saved.stage || 'not-started';
@@ -300,11 +318,12 @@ function prepareWorkbench() {
 }
 
 function saveWorkbench(root) {
+  if (!root) return;
   const checks = {};
   root.querySelectorAll('[data-workbench-check]').forEach(box => {
     checks[box.dataset.workbenchCheck] = box.checked;
   });
-  localStorage.setItem('rd-workbench-scene-33', JSON.stringify({
+  localStorage.setItem(`rd-workbench-${root.dataset.workbench || 'current'}`, JSON.stringify({
     stage: root.querySelector('[data-workbench-stage]')?.value || 'not-started',
     notes: root.querySelector('[data-workbench-notes]')?.value || '',
     checks
@@ -722,6 +741,39 @@ function escapeHtml(value) {
   return String(value).replace(/[&<>'"]/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' })[char]);
 }
 
+function normalizeCredential(value) {
+  return String(value || '').trim().toLocaleLowerCase('ru-RU');
+}
+
+function accessIsGranted() {
+  try {
+    return sessionStorage.getItem('rd-access-granted-v1') === 'yes';
+  } catch {
+    return false;
+  }
+}
+
+function unlockSite() {
+  try {
+    sessionStorage.setItem('rd-access-granted-v1', 'yes');
+  } catch {
+    // В режиме без sessionStorage вход всё равно действует до обновления страницы.
+  }
+  document.body.classList.remove('site-locked');
+  accessGate?.setAttribute('aria-hidden', 'true');
+  accessError.textContent = '';
+  loadPage();
+  updateScrollUi();
+}
+
+function initializeAccess() {
+  if (accessIsGranted()) {
+    unlockSite();
+    return;
+  }
+  accessName?.focus();
+}
+
 function readJson(key, fallback) {
   try {
     const raw = localStorage.getItem(key);
@@ -860,10 +912,22 @@ document.addEventListener('keydown', event => {
   }
 });
 
+accessForm?.addEventListener('submit', event => {
+  event.preventDefault();
+  const validName = normalizeCredential(accessName.value) === 'эрес';
+  const validPassword = normalizeCredential(accessPassword.value) === 'эйра';
+  if (validName && validPassword) {
+    unlockSite();
+    return;
+  }
+  accessError.textContent = 'Неверное имя или пароль.';
+  accessPassword.value = '';
+  accessPassword.focus();
+});
+
 setTheme(localStorage.getItem('rd-theme') || 'dark');
 applyReadingSettings();
-loadPage();
-updateScrollUi();
+initializeAccess();
 
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('./sw.js').catch(() => {});

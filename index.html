@@ -4,13 +4,36 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#21120f">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+  <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+  <meta name="referrer" content="no-referrer">
   <meta name="description" content="Живая память проекта «Разбитая душа»: канон, персонажи, сцены, правила и редакторский аудит.">
   <title>Разбитая душа — память проекта</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon-192.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="site-locked">
+  <section class="access-gate" id="accessGate" aria-labelledby="accessTitle">
+    <div class="access-panel">
+      <span class="access-mark" aria-hidden="true">РД</span>
+      <p class="eyebrow">Закрытая память проекта</p>
+      <h1 id="accessTitle">Разбитая душа</h1>
+      <p>Введите имя и пароль, чтобы открыть канон серии.</p>
+      <form id="accessForm" novalidate>
+        <label for="accessName">Имя
+          <input id="accessName" name="name" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+        </label>
+        <label for="accessPassword">Пароль
+          <input id="accessPassword" name="password" type="password" autocomplete="new-password" required>
+        </label>
+        <button type="submit">Открыть память</button>
+        <p class="access-error" id="accessError" role="alert" aria-live="polite"></p>
+      </form>
+      <small>Доступ сохраняется до закрытия вкладки.</small>
+    </div>
+  </section>
+
   <div class="reading-progress" aria-hidden="true"><span id="readingProgress"></span></div>
 
   <aside class="sidebar" id="sidebar" aria-label="Разделы памяти проекта">
@@ -39,7 +62,7 @@
 
     <div class="sidebar-footer">
       <p><span class="status-dot"></span> Рабочий канон</p>
-      <small>Обновлено 12 июля 2026</small>
+      <small>Обновлено 28 июля 2026</small>
     </div>
   </aside>
 
