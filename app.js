@@ -766,7 +766,18 @@ function unlockSite() {
   updateScrollUi();
 }
 
+const ACCESS_GATE_ENABLED = false;
+
 function initializeAccess() {
+  if (!ACCESS_GATE_ENABLED) {
+    document.body.classList.remove('site-locked');
+    accessGate?.setAttribute('aria-hidden', 'true');
+    accessError.textContent = '';
+    loadPage();
+    updateScrollUi();
+    return;
+  }
+
   if (accessIsGranted()) {
     unlockSite();
     return;
